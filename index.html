@@ -2714,6 +2714,28 @@ const SUB_PAGE_SLOTS = {
   }
 };
 
+// A client whose website has its own fixed photo list, keyed by Client ID.
+// When a client is here, this list replaces the standard slots entirely.
+// Filenames must match .github/photo-sync.config.json in that client's repo.
+const CLIENT_SLOTS = {
+  DIEHLS_TRUCKING_SERVICE: [
+    { filename: "hero-home", title: "HOME PAGE MAIN PHOTO", desc: "The first thing visitors see. A wide shot of the truck works best.", category: "hero", service: 'all' },
+    { filename: "asphalt-millings", title: "ASPHALT MILLINGS", desc: "A wide photo for the Asphalt millings page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "millings-farm-driveways", title: "MILLINGS: FARM DRIVEWAYS AND LANES", desc: "A wide photo for the Millings: farm driveways and lanes page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "millings-parking-lots", title: "MILLINGS: PARKING LOTS", desc: "A wide photo for the Millings: parking lots page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "millings-building-pads", title: "MILLINGS: SHOP AND BUILDING PADS", desc: "A wide photo for the Millings: shop and building pads page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "gravel-road-rock", title: "GRAVEL AND ROAD ROCK", desc: "A wide photo for the Gravel and road rock page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "dirt-topsoil-sand", title: "DIRT, TOPSOIL AND SAND", desc: "A wide photo for the Dirt, topsoil and sand page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "haul-off", title: "HAUL-OFF", desc: "A wide photo for the Haul-off page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "contractor-hauling", title: "CONTRACTOR HAULING", desc: "A wide photo for the Contractor hauling page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "aggregate-stockpiling", title: "WINTER AGGREGATE STOCKPILING", desc: "A wide photo for the Winter aggregate stockpiling page. It also fills that page's card and link preview.", category: "hero", service: 'all' },
+    { filename: "service-area", title: "SERVICE AREA PAGE PHOTO", desc: "A wide photo for the Service area page photo.", category: "hero", service: 'all' },
+    { filename: "about", title: "ABOUT PHOTO", desc: "A wide photo for the About page.", category: "hero", service: 'all' },
+    { filename: "contact", title: "CONTACT PHOTO", desc: "Shows beside the contact details. Keep the street address out of the picture.", category: "hero", service: 'all' },
+    { filename: "logo", title: "LOGO", desc: "Transparent PNG, black ink. The gold and white header and footer versions are made by hand, so tell Kaleb if the logo changes.", category: "logo", service: 'all' }
+  ]
+};
+
 function buildWebsiteSlotCards(services, container) {
   const staticSlots = [
     {
@@ -2761,7 +2783,8 @@ function buildWebsiteSlotCards(services, container) {
     return [main, ...subs];
   });
 
-  const finalSlots = [
+  const ownSlots = CLIENT_SLOTS[String(verifiedClientId || '').toUpperCase()];
+  const finalSlots = ownSlots || [
     ...staticSlots,
     ...serviceSlots,
     {
